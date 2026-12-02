@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Meeting Assistant</title>
+  <link rel="stylesheet" href="/frontend/style.css">
+  <script src="/frontend/script.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <div class="composer">
+      <header class="page-header">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg>
+        </span>
+        <h1>AI Meeting<br class="title-break"> Assistant</h1>
+        <p>Turn a meeting transcript into a summary, decisions, and action items.</p>
+        <div class="report-illustration" aria-hidden="true">
+          <div class="paper">
+            <span class="paper-title"></span>
+            <span class="paper-line"></span>
+            <span class="paper-line"></span>
+            <div class="paper-task"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg><span></span></div>
+            <div class="paper-task"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg><span></span></div>
+          </div>
+        </div>
+      </header>
+
+      <form id="summary-form" class="transcript-panel">
+        <label for="transcript">Meeting transcript</label>
+        <p id="transcript-hint">Paste the conversation in Arabic or English.</p>
+        <textarea id="transcript" aria-describedby="transcript-hint" dir="auto" rows="9" required placeholder="Paste transcript here…"></textarea>
+        <div class="form-actions">
+          <p id="loading" role="status" hidden>Generating summary and PDF…</p>
+          <button type="submit">
+            Generate Summary
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <section id="results" class="panel results-panel" aria-labelledby="result-title" hidden>
+      <header class="result-header">
+        <div>
+          <h2 id="result-title" tabindex="-1">Meeting summary</h2>
+          <dl class="meeting-date">
+            <dt>Meeting date</dt>
+            <dd><time id="meeting-date"></time></dd>
+          </dl>
+        </div>
+        <a id="download" class="button" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+          Download PDF
+        </a>
+      </header>
+
+      <div class="report-body">
+        <div class="report-main">
+          <p id="summary" dir="auto"></p>
+          <section class="result-section">
+            <h3>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 1.5 1.5L7 6m-4 11 1.5 1.5L7 16m3-9h10m-10 10h10"/></svg>
+              Action items
+            </h3>
+            <ul id="tasks" role="list"></ul>
+          </section>
+        </div>
+        <div class="report-context">
+          <section class="result-section">
+            <h3>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></svg>
+              Decisions
+            </h3>
+            <ul id="decisions"></ul>
+          </section>
+          <section class="result-section">
+            <h3>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/></svg>
+              Next meeting
+            </h3>
+            <p id="next-meeting" dir="auto"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
