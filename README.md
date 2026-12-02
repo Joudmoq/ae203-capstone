@@ -30,7 +30,7 @@ This application helps users review meetings without going through the entire tr
 
 I used sample meeting transcripts in Arabic and English to test the application, including cases with missing information and changes in decisions.
 
-No training dataset was required since we used a pre-trained LLM.
+No training dataset was required since I used a pre-trained LLM.
 
 ## Technologies Used
 
