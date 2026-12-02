@@ -28,7 +28,7 @@ This application helps users review meetings without going through the entire tr
 
 ## Data Used
 
-We used sample meeting transcripts in Arabic and English to test the application, including cases with missing information and changes in decisions.
+I used sample meeting transcripts in Arabic and English to test the application, including cases with missing information and changes in decisions.
 
 No training dataset was required since we used a pre-trained LLM.
 
@@ -45,17 +45,7 @@ No training dataset was required since we used a pre-trained LLM.
 - HTML, CSS, and JavaScript
 
 ## Implementation
-
-### Structured Outputs
-
-We use JSON Schema and the `response_format` parameter to define the structure of the generated summary. Pydantic is used to validate the output.
-
-### Tool Calling and MCP
-
-The model uses Tool Calling to request the current date. FastMCP is used to register and execute the following tools:
-
-- `get_current_date`: Retrieves today's date in Saudi Arabia.
-- `generate_pdf`: Generates a PDF report containing the structured meeting summary.
+I used JSON Schema to define the output structure, Pydantic for validation, and FastMCP tools to retrieve the current date and generate PDF reports.
 
 ### User Interface
 
